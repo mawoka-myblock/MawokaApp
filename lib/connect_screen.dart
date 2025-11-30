@@ -69,8 +69,13 @@ class _ConnectScreenState extends State<ConnectScreen> {
     setState(() => _results.clear());
 
     await FlutterBluePlus.startScan(
-      timeout: const Duration(seconds: 3),
-      withKeywords: ["Td-Free"],
+      timeout: const Duration(seconds: 5),
+      withKeywords: ["Td-Free", "AmbientAir"],
+      //   withServices: [Guid.fromString("1aba5096-5be2-4768-aef0-51c8667e1aa8")],
+      webOptionalServices: [
+        Guid.fromString("ad91b201-7347-4047-9e17-3bed82d75f9d"),
+        Guid.fromString("1aba5096-5be2-4768-aef0-51c8667e1aa8"),
+      ],
     );
   }
 
@@ -111,17 +116,32 @@ class _ConnectScreenState extends State<ConnectScreen> {
             )
           : RefreshIndicator(
               onRefresh: _onRefresh,
-              child: ListView.builder(
-                itemCount: _results.length,
-                itemBuilder: (context, index) {
-                  final r = _results[index];
-                  return ListTile(
-                    title: Text(r.device.platformName),
-                    subtitle: Text(r.device.remoteId.str),
-                    onTap: () => _onTapDevice(r.device),
-                  );
-                },
-              ),
+              child: _results.isEmpty
+                  ? ListView(
+                      children: const [
+                        SizedBox(height: 20),
+                        Padding(
+                          padding: EdgeInsets.all(20.0),
+                          child: Center(
+                            child: Text(
+                              "No device found? Try refreshing by pulling down and allow a bit of time for your device to boot up.",
+                              textAlign: TextAlign.center,
+                            ),
+                          ),
+                        ),
+                      ],
+                    )
+                  : ListView.builder(
+                      itemCount: _results.length,
+                      itemBuilder: (context, index) {
+                        final r = _results[index];
+                        return ListTile(
+                          title: Text(r.device.platformName),
+                          subtitle: Text(r.device.remoteId.str),
+                          onTap: () => _onTapDevice(r.device),
+                        );
+                      },
+                    ),
             ),
     );
   }

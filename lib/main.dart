@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_blue_plus/flutter_blue_plus.dart';
+import 'package:mawoka_app/ambient_air.dart';
 import 'package:mawoka_app/connect_screen.dart';
 import 'package:mawoka_app/td_free.dart';
 
@@ -45,6 +46,8 @@ class _MyHomePageState extends State<MyHomePage> {
           mainAxisAlignment: .spaceAround,
           children: [
             const Text('Welcome!', style: TextStyle(fontSize: 25)),
+            // const SizedBox(height: 16,),
+            const Text("Please tap on \"Connect\" and choose your device."),
             FutureBuilder<bool>(
               future: FlutterBluePlus.isSupported,
               builder: (BuildContext context, AsyncSnapshot<bool> snapshot) {
@@ -66,6 +69,13 @@ class _MyHomePageState extends State<MyHomePage> {
                                           MaterialPageRoute(
                                             builder: (_) =>
                                                 TdFreeScreen(device: device),
+                                          ),
+                                        );
+                                      case "AmbientAir":
+                                        Navigator.of(context).push(
+                                          MaterialPageRoute(
+                                            builder: (_) =>
+                                                AmbientAirScreen(device: device),
                                           ),
                                         );
                                       default:
